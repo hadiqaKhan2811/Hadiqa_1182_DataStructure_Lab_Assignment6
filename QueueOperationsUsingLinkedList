@@ -1,0 +1,323 @@
+#include <iostream>
+using namespace std;
+
+//       NODE CLASS
+class Node {
+public:
+    int data;
+    Node* next;
+
+    Node(int value) {
+        data = value;
+        next = NULL;
+    }
+};
+
+//        DEQUE
+
+class Deque {
+private:
+    Node* head;
+    Node* tail;
+
+public:
+    Deque() {
+        head = NULL;
+        tail = NULL;
+    }
+
+    bool isEmpty() {
+        return head == NULL;
+    }
+
+    void insertFront(int value) {
+        Node* newNode = new Node(value);
+        if (isEmpty()) head = tail = newNode;
+        else {
+            newNode->next = head;
+            head = newNode;
+        }
+    }
+
+    void insertBack(int value) {
+        Node* newNode = new Node(value);
+        if (isEmpty()) head = tail = newNode;
+        else {
+            tail->next = newNode;
+            tail = newNode;
+        }
+    }
+
+    void deleteFront() {
+        if (isEmpty()) {
+            cout << "Deque is empty\n";
+            return;
+        }
+        Node* temp = head;
+        if (head == tail) head = tail = NULL;
+        else head = head->next;
+        delete temp;
+    }
+
+    void deleteBack() {
+        if (isEmpty()) {
+            cout << "Deque is empty\n";
+            return;
+        }
+        Node* temp = tail;
+
+        if (head == tail) {
+            head = tail = NULL;
+            delete temp;
+            return;
+        }
+
+        Node* curr = head;
+        while (curr->next != tail)
+            curr = curr->next;
+
+        tail = curr;
+        tail->next = NULL;
+        delete temp;
+    }
+
+    void display() {
+        if (isEmpty()) {
+            cout << "Deque is empty\n";
+            return;
+        }
+        Node* curr = head;
+        while (curr != NULL) {
+            cout << curr->data << " ";
+            curr = curr->next;
+        }
+        cout << endl;
+    }
+};
+
+
+//    PRIORITY QUEUE
+
+class PriorityQueue {
+private:
+    Node* head;
+
+public:
+    PriorityQueue() {
+        head = NULL;
+    }
+
+    bool isEmpty() {
+        return head == NULL;
+    }
+
+    void enqueue(int value) {
+        Node* newNode = new Node(value);
+
+        if (isEmpty() || value > head->data) {
+            newNode->next = head;
+            head = newNode;
+            return;
+        }
+
+        Node* curr = head;
+        while (curr->next != NULL && curr->next->data >= value)
+            curr = curr->next;
+
+        newNode->next = curr->next;
+        curr->next = newNode;
+    }
+
+    void dequeue() {
+        if (isEmpty()) {
+            cout << "Priority Queue is empty\n";
+            return;
+        }
+        Node* temp = head;
+        head = head->next;
+        delete temp;
+    }
+
+    void display() {
+        if (isEmpty()) {
+            cout << "Priority Queue is empty\n";
+            return;
+        }
+        Node* curr = head;
+        while (curr != NULL) {
+            cout << curr->data << " ";
+            curr = curr->next;
+        }
+        cout << endl;
+    }
+};
+
+
+//    CIRCULAR QUEUE
+
+class CircularQueue {
+private:
+    Node* tail;
+
+public:
+    CircularQueue() {
+        tail = NULL;
+    }
+
+    bool isEmpty() {
+        return tail == NULL;
+    }
+
+    void enqueue(int value) {
+        Node* newNode = new Node(value);
+
+        if (isEmpty()) {
+            tail = newNode;
+            tail->next = tail;
+        }
+        else {
+            newNode->next = tail->next;
+            tail->next = newNode;
+            tail = newNode;
+        }
+    }
+
+    void dequeue() {
+        if (isEmpty()) {
+            cout << "Circular Queue is empty\n";
+            return;
+        }
+
+        Node* head = tail->next;
+
+        if (tail == head)
+            tail = NULL;
+        else
+            tail->next = head->next;
+
+        delete head;
+    }
+
+    void display() {
+        if (isEmpty()) {
+            cout << "Circular Queue is empty\n";
+            return;
+        }
+
+        Node* curr = tail->next;
+        do {
+            cout << curr->data << " ";
+            curr = curr->next;
+        } while (curr != tail->next);
+
+        cout << endl;
+    }
+};
+
+
+//        MENU SYSTEM
+
+int main() {
+    Deque dq;
+    PriorityQueue pq;
+    CircularQueue cq;
+
+    int choice, value;
+
+    while (true) {
+        cout << "\n==============================\n";
+        cout << "         MAIN MENU\n";
+        cout << "==============================\n";
+        cout << "1. Work with DEQUE\n";
+        cout << "2. Work with PRIORITY QUEUE\n";
+        cout << "3. Work with CIRCULAR QUEUE\n";
+        cout << "4. Exit\n";
+        cout << "Enter your choice: ";
+        cin >> choice;
+
+        if (choice == 1) {
+            int ch;
+            while (true) {
+                cout << "\n--- DEQUE MENU ---\n";
+                cout << "1. Insert Front\n";
+                cout << "2. Insert Back\n";
+                cout << "3. Delete Front\n";
+                cout << "4. Delete Back\n";
+                cout << "5. Display\n";
+                cout << "6. Back to Main Menu\n";
+                cout << "Enter choice: ";
+                cin >> ch;
+
+                if (ch == 1) {
+                    cout << "Enter value: ";
+                    cin >> value;
+                    dq.insertFront(value);
+                }
+                else if (ch == 2) {
+                    cout << "Enter value: ";
+                    cin >> value;
+                    dq.insertBack(value);
+                }
+                else if (ch == 3) dq.deleteFront();
+                else if (ch == 4) dq.deleteBack();
+                else if (ch == 5) dq.display();
+                else break;
+            }
+        }
+
+        else if (choice == 2) {
+            int ch;
+            while (true) {
+                cout << "\n--- PRIORITY QUEUE MENU ---\n";
+                cout << "1. Enqueue\n";
+                cout << "2. Dequeue\n";
+                cout << "3. Display\n";
+                cout << "4. Back to Main Menu\n";
+                cout << "Enter choice: ";
+                cin >> ch;
+
+                if (ch == 1) {
+                    cout << "Enter value: ";
+                    cin >> value;
+                    pq.enqueue(value);
+                }
+                else if (ch == 2) pq.dequeue();
+                else if (ch == 3) pq.display();
+                else break;
+            }
+        }
+
+        else if (choice == 3) {
+            int ch;
+            while (true) {
+                cout << "\n--- CIRCULAR QUEUE MENU ---\n";
+                cout << "1. Enqueue\n";
+                cout << "2. Dequeue\n";
+                cout << "3. Display\n";
+                cout << "4. Back to Main Menu\n";
+                cout << "Enter choice: ";
+                cin >> ch;
+
+                if (ch == 1) {
+                    cout << "Enter value: ";
+                    cin >> value;
+                    cq.enqueue(value);
+                }
+                else if (ch == 2) cq.dequeue();
+                else if (ch == 3) cq.display();
+                else break;
+            }
+        }
+
+        else if (choice == 4) {
+            cout << "Exiting program...\n";
+            break;
+        }
+
+        else {
+            cout << "Invalid choice! Try again.\n";
+        }
+    }
+
+    return 0;
+}
